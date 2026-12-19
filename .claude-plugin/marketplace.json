@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "icu-claude-kit",
+  "description": "Claude Code + Obsidian + Google Drive kit for ICU clinicians and researchers (IT/FR)",
+  "owner": {
+    "name": "icu-claude-kit maintainers"
+  },
+  "plugins": [
+    {
+      "name": "kit-core",
+      "description": "Guided onboarding, health check, shared rules, vault template and scheduled tasks",
+      "source": "./plugins/kit-core",
+      "category": "productivity"
+    }
+  ]
+}

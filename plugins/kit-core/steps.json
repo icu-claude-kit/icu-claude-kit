@@ -1,0 +1,99 @@
+{
+  "_doc": "Ordered onboarding steps. kind: auto = doctor.py can fix it (ask the user first); manual = the user acts, Claude guides and re-checks; claude = Claude does it in-session, then runs `doctor.py mark <id>`. check: shell command, exit 0 = done. Placeholders: {home} {kit} {vault} {drive} {lang} {apps}.",
+  "steps": [
+    {
+      "id": "lingua",
+      "kind": "auto",
+      "check": "test -n \"{lang}\" && test -n \"{vault}\"",
+      "fix": "python3 \"{kit}/scripts/doctor.py\" init --lang <it|fr> --vault <path>",
+      "title_it": "Scegliere lingua e percorso del vault",
+      "title_fr": "Choisir la langue et le chemin du coffre (vault)",
+      "help_it": "Chiedi lingua (it/fr) e dove creare il vault (default ~/Obsidian Vault), poi lancia il comando fix.",
+      "help_fr": "Demande la langue (it/fr) et où créer le coffre (par défaut ~/Obsidian Vault), puis lance la commande fix."
+    },
+    {
+      "id": "strumenti",
+      "kind": "auto",
+      "check": "command -v git >/dev/null && command -v python3 >/dev/null && command -v node >/dev/null",
+      "fix": "command -v brew >/dev/null || echo 'Homebrew mancante / absent: https://brew.sh'; brew install git node python",
+      "title_it": "Strumenti di base: git, Python 3, Node.js",
+      "title_fr": "Outils de base : git, Python 3, Node.js",
+      "help_it": "Servono Homebrew (https://brew.sh, lo installa l'utente nel Terminale perché chiede la password del Mac), poi brew install git node python.",
+      "help_fr": "Il faut Homebrew (https://brew.sh, l'utilisateur l'installe dans le Terminal car il demande le mot de passe du Mac), puis brew install git node python."
+    },
+    {
+      "id": "regole",
+      "kind": "auto",
+      "check": "python3 \"{kit}/scripts/doctor.py\" block --check",
+      "fix": "python3 \"{kit}/scripts/doctor.py\" block",
+      "title_it": "Regole condivise nel CLAUDE.md personale",
+      "title_fr": "Règles partagées dans le CLAUDE.md personnel",
+      "help_it": "Mostra prima il diff con `doctor.py block --dry-run`, poi scrive solo tra i marcatori KIT.",
+      "help_fr": "Montre d'abord le diff avec `doctor.py block --dry-run`, puis écrit seulement entre les marqueurs KIT."
+    },
+    {
+      "id": "obsidian",
+      "kind": "manual",
+      "check": "test -d \"{apps}/Obsidian.app\"",
+      "title_it": "Installare Obsidian",
+      "title_fr": "Installer Obsidian",
+      "help_it": "Scarica da https://obsidian.md e trascina l'app in Applicazioni. Non aprire ancora un vault.",
+      "help_fr": "Télécharge depuis https://obsidian.md et glisse l'app dans Applications. N'ouvre pas encore de coffre."
+    },
+    {
+      "id": "vault",
+      "kind": "auto",
+      "check": "test -d \"{vault}/Task/_tasks\" && test -f \"{vault}/_VAULT.md\"",
+      "fix": "python3 \"{kit}/scripts/doctor.py\" vault",
+      "title_it": "Creare il vault dallo scheletro del kit",
+      "title_fr": "Créer le coffre à partir du squelette du kit",
+      "help_it": "Copia lo scheletro senza sovrascrivere nulla. Poi in Obsidian: Apri cartella come vault, e attiva il plugin core Bases.",
+      "help_fr": "Copie le squelette sans rien écraser. Puis dans Obsidian : Ouvrir un dossier comme coffre, et active le plugin de base Bases."
+    },
+    {
+      "id": "obsidian_rest",
+      "kind": "manual",
+      "optional": true,
+      "check": "test -f \"{vault}/.obsidian/plugins/obsidian-local-rest-api/data.json\"",
+      "title_it": "Plugin Obsidian Local REST API (per l'MCP obsidian)",
+      "title_fr": "Plugin Obsidian Local REST API (pour le MCP obsidian)",
+      "help_it": "In Obsidian: Impostazioni, Plugin della community, cerca Local REST API, installa e attiva. La chiave non va copiata a mano.",
+      "help_fr": "Dans Obsidian : Paramètres, Plugins communautaires, cherche Local REST API, installe et active. La clé n'est pas à recopier à la main."
+    },
+    {
+      "id": "drive",
+      "kind": "auto",
+      "check": "test -n \"{drive}\" && test -d \"{drive}/Medicina\"",
+      "fix": "python3 \"{kit}/scripts/doctor.py\" drive",
+      "title_it": "Google Drive per Desktop collegato, cartelle del kit create",
+      "title_fr": "Google Drive pour ordinateur connecté, dossiers du kit créés",
+      "help_it": "Se manca: installa Google Drive per Desktop (https://www.google.com/drive/download/) e accedi col tuo account. Poi il fix rileva la cartella (Il mio Drive / Mon Drive / My Drive) e crea Medicina/ e Backup Claude Config/.",
+      "help_fr": "S'il manque : installe Google Drive pour ordinateur (https://www.google.com/drive/download/) et connecte ton compte. Le fix détecte ensuite le dossier (Mon Drive / Il mio Drive / My Drive) et crée Medicina/ et Backup Claude Config/."
+    },
+    {
+      "id": "connettori",
+      "kind": "claude",
+      "title_it": "Connettori claude.ai (PubMed, Consensus, bioRxiv, Google Drive, Gmail, Calendar)",
+      "title_fr": "Connecteurs claude.ai (PubMed, Consensus, bioRxiv, Google Drive, Gmail, Calendar)",
+      "help_it": "L'utente li attiva in Claude: Impostazioni, Connettori. Claude verifica che gli strumenti PubMed siano disponibili, poi `doctor.py mark connettori`.",
+      "help_fr": "L'utilisateur les active dans Claude : Paramètres, Connecteurs. Claude vérifie que les outils PubMed sont disponibles, puis `doctor.py mark connettori`."
+    },
+    {
+      "id": "attivita",
+      "kind": "claude",
+      "check": "test -d \"{home}/.claude/scheduled-tasks/kit-aggiornamento\"",
+      "title_it": "Attività pianificate del kit",
+      "title_fr": "Tâches planifiées du kit",
+      "help_it": "Claude crea i task dai modelli in templates/scheduled con lo strumento dei task pianificati, dopo conferma.",
+      "help_fr": "Claude crée les tâches à partir des modèles dans templates/scheduled avec l'outil des tâches planifiées, après confirmation."
+    },
+    {
+      "id": "prova",
+      "kind": "claude",
+      "title_it": "Prova finale: salvare una nota nel vault",
+      "title_fr": "Test final : enregistrer une note dans le coffre",
+      "help_it": "Crea una nota-task di prova in Task/_tasks/, mostrala in Obsidian, poi `doctor.py mark prova`.",
+      "help_fr": "Crée une note-tâche d'essai dans Task/_tasks/, montre-la dans Obsidian, puis `doctor.py mark prova`."
+    }
+  ]
+}

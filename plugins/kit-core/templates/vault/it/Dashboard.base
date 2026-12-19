@@ -1,0 +1,66 @@
+filters: type == "task"
+formulas:
+  categoria: cat_order.toString() + " · " + category
+  bucket: if(status == "completato", "3 · Archiviato", if(file.hasTag("apprendimento"), "2 · Apprendimento", "1 · Attivo"))
+properties:
+  file.name:
+    displayName: Task
+  status_label:
+    displayName: Dettaglio
+  formula.categoria:
+    displayName: Categoria
+  formula.bucket:
+    displayName: Bucket
+  deadline:
+    displayName: Scadenza
+views:
+  - type: table
+    name: Attivi
+    filters:
+      and:
+        - status != "completato"
+        - not:
+            - file.hasTag("apprendimento")
+    groupBy:
+      property: formula.categoria
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - status_label
+    sort:
+      - property: status_order
+        direction: ASC
+  - type: table
+    name: Apprendimento
+    filters: file.hasTag("apprendimento")
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - status_label
+    sort:
+      - property: status_order
+        direction: ASC
+  - type: table
+    name: Archiviati
+    filters: status == "completato"
+    order:
+      - file.name
+      - category
+      - status_label
+  - type: table
+    name: Scadenze
+    filters:
+      and:
+        - deadline
+        - status != "completato"
+    order:
+      - file.name
+      - deadline
+      - status_label
+    sort:
+      - property: deadline
+        direction: ASC
