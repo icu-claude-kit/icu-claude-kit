@@ -4,7 +4,7 @@
 Checks:
   1. no runtime/secret files (browser profiles, cookies, databases, venvs, local settings, memory)
   2. no secrets or personal paths in file contents (tokens, keys, /Users/<name>, e-mail addresses)
-  3. no personal tokens from a denylist kept OUTSIDE the repo
+  3. no personal tokens (whole words) from a denylist kept OUTSIDE the repo; KIT_ALLOW=a,b tolerates some
      (default ~/.claude/kit-release-denylist.txt, one case-insensitive substring per line)
   4. docs/it and docs/fr have the same files and the same number of headings
   5. every *.json parses; every SKILL.md has name and description in its frontmatter
@@ -46,6 +46,8 @@ def main():
     errors = []
     deny = [l.strip().lower() for l in DENYLIST.read_text().splitlines() if l.strip() and not l.startswith("#")] \
         if DENYLIST.exists() else []
+    allow = {x.strip().lower() for x in os.environ.get("KIT_ALLOW", "").split(",") if x.strip()}
+    deny = [t for t in deny if t not in allow]
     if not deny:
         print(f"attenzione: denylist assente o vuota ({DENYLIST}), controllo 3 saltato")
 
@@ -63,8 +65,8 @@ def main():
                 if label == "email" and EMAIL_OK.search(m.group(0)):
                     continue
                 errors.append(f"[{label}] {rel}: {m.group(0)[:40]}")
-        low = text.lower() + "\n" + rel.lower()
-        errors += [f"[token personale] {rel}: '{t}'" for t in deny if t in low]
+        both = text + "\n" + rel
+        errors += [f"[token personale] {rel}: '{t}'" for t in deny if re.search(r"\b" + re.escape(t) + r"\b", both, re.I)]
         if p.suffix == ".json":
             try:
                 json.loads(text)

@@ -11,7 +11,7 @@ Télécharge l'app Claude pour Mac sur https://claude.ai/download, connecte-toi 
 Ouvre une nouvelle session dans l'onglet Code et colle :
 
 ```
-Ajoute le marketplace de plugins icu-claude-kit/icu-claude-kit, installe le plugin kit-core, active la mise à jour automatique du marketplace, puis lance /kit et guide-moi pas à pas en français.
+Ajoute le marketplace de plugins icu-claude-kit/icu-claude-kit, installe le plugin kit-core, active la mise à jour automatique du marketplace, puis lance /kit et guide-moi pas à pas en français. Si la commande claude n'existe pas dans le terminal, demande-moi la permission et installe-la avec brew install --cask claude-code (ou avec l'installateur officiel https://claude.ai/install.sh).
 ```
 
 Ensuite, Claude te guide. Chaque étape est vérifiée : si tu fermes l'app, Claude reprend à l'étape où tu t'étais arrêté lors de la session suivante.

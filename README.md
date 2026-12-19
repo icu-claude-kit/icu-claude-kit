@@ -4,6 +4,7 @@ Claude Code + Obsidian + Google Drive kit for ICU clinicians and researchers. ma
 
 - Italiano: [docs/it/quickstart.md](docs/it/quickstart.md)
 - Français : [docs/fr/quickstart.md](docs/fr/quickstart.md)
+- Guida / Guide: [docs/it/guide.md](docs/it/guide.md) · [docs/fr/guide.md](docs/fr/guide.md)
 
 Community project, not affiliated with Anthropic.
 
@@ -17,3 +18,15 @@ Materiale di studio, non linee guida. / Matériel d'étude, pas des recommandati
 - `docs/it`, `docs/fr`: user docs, same files in both languages
 - `release/check_release.py`: release gate (must print `release ok`)
 - `collaudo/check.sh`: install test in a fake HOME (must print `check ok`)
+
+## Third-party plugins
+
+The onboarding installs these MIT-licensed projects from their own marketplaces, unmodified:
+
+- [Aperivue/medsci-skills](https://github.com/Aperivue/medsci-skills): literature, data, analysis, writing, review, presentation, submission
+- [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian): wiki workflows in the Obsidian vault
+- [theafh/ai-modules](https://github.com/theafh/ai-modules) (`knowledge_management`): wiki maintenance
+
+## Maintainer tools
+
+- `release/export_wiki.py`: exports the medical part of a wiki (filter, cleanup, disclaimer)

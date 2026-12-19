@@ -14,12 +14,22 @@
     {
       "id": "strumenti",
       "kind": "auto",
-      "check": "command -v git >/dev/null && command -v python3 >/dev/null && command -v node >/dev/null",
-      "fix": "command -v brew >/dev/null || echo 'Homebrew mancante / absent: https://brew.sh'; brew install git node python",
-      "title_it": "Strumenti di base: git, Python 3, Node.js",
-      "title_fr": "Outils de base : git, Python 3, Node.js",
-      "help_it": "Servono Homebrew (https://brew.sh, lo installa l'utente nel Terminale perché chiede la password del Mac), poi brew install git node python.",
-      "help_fr": "Il faut Homebrew (https://brew.sh, l'utilisateur l'installe dans le Terminal car il demande le mot de passe du Mac), puis brew install git node python."
+      "check": "command -v git >/dev/null && command -v python3 >/dev/null && command -v node >/dev/null && command -v claude >/dev/null",
+      "fix": "command -v brew >/dev/null || echo 'Homebrew mancante / absent: https://brew.sh'; brew install git node python; command -v claude >/dev/null || brew install --cask claude-code",
+      "title_it": "Strumenti di base: git, Python 3, Node.js, comando claude",
+      "title_fr": "Outils de base : git, Python 3, Node.js, commande claude",
+      "help_it": "Servono Homebrew (https://brew.sh, lo installa l'utente nel Terminale perché chiede la password del Mac), poi brew install git node python e, se manca il comando claude, brew install --cask claude-code.",
+      "help_fr": "Il faut Homebrew (https://brew.sh, l'utilisateur l'installe dans le Terminal car il demande le mot de passe du Mac), puis brew install git node python et, si la commande claude manque, brew install --cask claude-code."
+    },
+    {
+      "id": "plugin_terzi",
+      "kind": "auto",
+      "check": "claude plugin list 2>/dev/null | grep -q 'medsci-literature@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'medsci-data@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'medsci-analysis@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'medsci-writing@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'medsci-review@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'medsci-presentation@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'medsci-submission@medsci-skills' && claude plugin list 2>/dev/null | grep -q 'claude-obsidian@agricidaniel-claude-obsidian' && claude plugin list 2>/dev/null | grep -q 'knowledge_management@ai-modules'",
+      "fix": "claude plugin marketplace add Aperivue/medsci-skills && claude plugin marketplace add AgriciDaniel/claude-obsidian && claude plugin marketplace add theafh/ai-modules && for p in medsci-literature medsci-data medsci-analysis medsci-writing medsci-review medsci-presentation medsci-submission; do claude plugin install $p@medsci-skills; done && claude plugin install claude-obsidian@agricidaniel-claude-obsidian && claude plugin install knowledge_management@ai-modules",
+      "title_it": "Plugin di ricerca e wiki (medsci-skills, claude-obsidian, ai-modules)",
+      "title_fr": "Plugins de recherche et wiki (medsci-skills, claude-obsidian, ai-modules)",
+      "help_it": "Tre progetti open source (licenza MIT) mantenuti dai loro autori: medsci-skills per letteratura, statistica, scrittura, revisione e figure; claude-obsidian e ai-modules per la wiki nel vault. Si aggiornano da soli se attivi l'aggiornamento automatico dei loro marketplace.",
+      "help_fr": "Trois projets open source (licence MIT) maintenus par leurs auteurs : medsci-skills pour la littérature, la statistique, l'écriture, la relecture et les figures ; claude-obsidian et ai-modules pour le wiki dans le coffre. Ils se mettent à jour seuls si tu actives la mise à jour automatique de leurs marketplaces."
     },
     {
       "id": "regole",

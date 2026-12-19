@@ -24,7 +24,8 @@ $D init --lang fr --vault "$T/Vault" >/dev/null
 want "lingua ok" "step_ok lingua"
 want "block --check segnala blocco mancante" "! $D block --check"
 $D block >/dev/null
-want "blocco scritto" "grep -q 'KIT:START v0.1.0' $HOME/.claude/CLAUDE.md"
+VER=$(python3 -c "import json;print(json.load(open('$KIT/.claude-plugin/plugin.json'))['version'])")
+want "blocco scritto con la versione del plugin" "grep -q \"KIT:START v$VER\" $HOME/.claude/CLAUDE.md"
 want "blocco in francese" "grep -q 'Réponds toujours en français' $HOME/.claude/CLAUDE.md"
 want "note personali conservate" "grep -q 'riga personale' $HOME/.claude/CLAUDE.md"
 want "backup creato" "test -f $HOME/.claude/CLAUDE.md.bak-kit"
@@ -55,6 +56,14 @@ want "obsidian rilevato" "step_ok obsidian"
 want "mark rifiuta passo inesistente" "! $D mark inesistente"
 want "session-start in francese indica il passo" "$D session-start | grep -q 'Installation à l.étape'"
 mkdir -p "$HOME/.claude/scheduled-tasks/kit-aggiornamento"
+if [ "${KIT_TEST_NETWORK:-0}" = 1 ]; then
+  # real install of the third-party marketplaces (slow, needs network): KIT_TEST_NETWORK=1 bash collaudo/check.sh
+  want "plugin terzi mancanti prima" "! step_ok plugin_terzi"
+  eval "$($D status --json | python3 -c "import json,sys;print(next(s['fix'] for s in json.load(sys.stdin)['steps'] if s['id']=='plugin_terzi'))")" >/dev/null 2>&1
+  want "plugin terzi installati dal fix" "step_ok plugin_terzi"
+else
+  $D mark plugin_terzi
+fi
 for s in strumenti connettori prova; do $D mark $s; done
 want "status: check ok" "$D status | grep -q 'check ok'"
 want "session-start muto a installazione completa" "test -z \"\$($D session-start)\""
@@ -71,7 +80,26 @@ for k in "file vietato" "personal path" "token personale" "parità docs"; do
   want "gate blocca: $k" "echo \"\$out\" | grep -q '$k'"
 done
 
-echo "7. manifest"
+echo "7. esportatore wiki"
+V="$T/vault-w"; mkdir -p "$V/wiki/concepts" "$V/wiki/raw/articles"
+printf -- "---\ntitle: A\nconfidence: high\ntags: [icu]\nsources:\n  - raw/articles/a.md\n---\n# A\nTesto. Vedi [B](b.md) e [T](t.md).\n- Contenuto da validare da Mario.\n" > "$V/wiki/concepts/a.md"
+printf -- "---\ntitle: B\nconfidence: high\ntags: [icu]\n---\n# B\nPulita.\n" > "$V/wiki/concepts/b.md"
+printf -- "---\ntitle: T\nconfidence: high\ntags: [obsidian]\n---\n# T\n" > "$V/wiki/concepts/t.md"
+printf -- "---\ntitle: L\nconfidence: low\ntags: [icu]\n---\n# L\n" > "$V/wiki/concepts/l.md"
+printf -- "---\ntitle: P\nconfidence: high\ntags: [icu]\n---\n# P\nCaso di tokenpersonale.\n" > "$V/wiki/concepts/p.md"
+printf -- "---\nsource_url: https://doi.org/10.1/x\n---\n# a\n**File:** /Us""ers/x/Drive/a.pdf\nPDF scaricato da Mario, verificato. Contatto: autore@""ospedale.org\n" > "$V/wiki/raw/articles/a.md"
+EX="python3 $REPO/release/export_wiki.py $V $T/wout --denylist $T/deny.txt"
+want "validated: solo B" "$EX --mode validated | grep -q 'concepts_pubblicati    1'"
+$EX --mode banner >/dev/null
+O="$T/wout/wiki"
+want "banner: A e B pubblicate, tooling/low/token escluse" "test -f $O/concepts/a.md -a -f $O/concepts/b.md -a ! -e $O/concepts/t.md -a ! -e $O/concepts/l.md -a ! -e $O/concepts/p.md"
+want "banner sulla pagina non validata" "grep -q 'non ancora validata' $O/concepts/a.md"
+want "disclaimer bilingue" "grep -q 'Matériel d.étude' $O/concepts/b.md"
+want "nota di manutenzione tolta" "! grep -q Mario $O/concepts/a.md"
+want "link a pagina esclusa diventa testo" "grep -q 'e T\\.' $O/concepts/a.md && grep -q '\\[B\\](b.md)' $O/concepts/a.md"
+want "raw citato esportato senza File:, nome, email" "test -f $O/raw/articles/a.md && ! grep -q -e 'File:' -e Mario -e '@' $O/raw/articles/a.md"
+
+echo "8. manifest"
 if command -v claude >/dev/null; then
   want "claude plugin validate (marketplace)" "claude plugin validate $REPO"
   want "claude plugin validate (kit-core)" "claude plugin validate $KIT"
