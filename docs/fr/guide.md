@@ -17,7 +17,6 @@ Ces trois projets ont leurs propres auteurs et se mettent à jour depuis leur so
 - Un projet (article, étude, procédure, cours) : une note dans `Task/_tasks/` selon le schéma de la note d'exemple, et le matériel dans le dossier `Task/<nom>/`.
 - Une connaissance médicale à retrouver : demande à Claude de l'enregistrer dans le wiki (`wiki/concepts/`), avec les sources.
 - Un article lu en entier : le PDF va sur Google Drive dans `Medicina/<THÈME>/` ; la fiche de lecture va dans `wiki/raw/articles/`.
-- `wiki/condivisa/` arrive avec les mises à jour : lis-le, ne le modifie pas.
 - Chaque information vit à un seul endroit ; les autres notes y renvoient.
 
 ## Comment demander à Claude
@@ -42,7 +41,7 @@ Les plugins se mettent à jour seuls si la mise à jour automatique des marketpl
 
 - Aucune donnée qui identifie un patient, jamais.
 - Claude ne saisit pas de mot de passe, de code ou de clé à ta place.
-- Le wiki partagé est du matériel d'étude : avant un usage clinique, vérifie sur la source primaire.
+- Une page de wiki, la tienne ou reçue d'un collègue, est du matériel d'étude : avant un usage clinique, vérifie sur la source primaire.
 
 ## En cas de problème
 

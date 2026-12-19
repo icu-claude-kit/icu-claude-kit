@@ -40,7 +40,7 @@ want "vault ok" "step_ok vault"
 want "file utente non sovrascritto" "grep -qx mio $T/Vault/Dashboard.md"
 want "overlay francese" "test -f '$T/Vault/Task/_tasks/Exemple de tâche.md'"
 want "Dashboard.base francese" "grep -q Échéances $T/Vault/Dashboard.base"
-want "wiki condivisa presente" "test -f $T/Vault/wiki/condivisa/README.md"
+want "wiki pronta, senza cartella condivisa" "test -f $T/Vault/wiki/SCHEMA.md -a ! -e $T/Vault/wiki/condivisa"
 
 echo "4. drive"
 want "drive senza account: exit 2" "! $D drive"

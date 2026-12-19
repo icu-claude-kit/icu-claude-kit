@@ -29,4 +29,4 @@ The onboarding installs these MIT-licensed projects from their own marketplaces,
 
 ## Maintainer tools
 
-- `release/export_wiki.py`: exports the medical part of a wiki (filter, cleanup, disclaimer)
+- `release/export_wiki.py`: exports a cleaned copy of a wiki for sharing outside the kit (filter, cleanup, disclaimer)

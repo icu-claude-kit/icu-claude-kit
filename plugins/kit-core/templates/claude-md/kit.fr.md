@@ -17,7 +17,7 @@ Voix active, phrases concrètes, pas de remplissage ni d'emphase. Pas de tirets 
 
 ## Où enregistrer
 - État d'un projet : une note par projet dans `Task/_tasks/` du coffre ; le matériel dans `Task/<nom>/`.
-- Connaissances médicales : `wiki/` (commandes /save et /wiki-ingest). `wiki/condivisa/` est en lecture seule : il arrive avec les mises à jour du kit.
+- Connaissances médicales : `wiki/` (commandes /save et /wiki-ingest).
 - PDF des articles : Google Drive, `Medicina/<THÈME>/`.
 - Chaque information vit à un seul endroit : les autres notes y renvoient, sans la copier.
 

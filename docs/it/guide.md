@@ -17,7 +17,6 @@ Questi tre progetti hanno i loro autori e si aggiornano dalla loro fonte. Il kit
 - Un progetto (paper, studio, procedura, corso): una nota in `Task/_tasks/` con lo schema della nota di esempio, e il materiale nella cartella `Task/<nome>/`.
 - Una conoscenza medica che vuoi ritrovare: chiedi a Claude di salvarla nella wiki (`wiki/concepts/`), con le fonti.
 - Un articolo letto per intero: il PDF va su Google Drive in `Medicina/<TEMA>/`; la scheda di lettura va in `wiki/raw/articles/`.
-- `wiki/condivisa/` arriva con gli aggiornamenti: leggila, non modificarla.
 - Ogni informazione sta in un posto solo; le altre note la collegano.
 
 ## Come chiedere le cose a Claude
@@ -42,7 +41,7 @@ I plugin si aggiornano da soli se l'aggiornamento automatico dei marketplace è 
 
 - Nessun dato che identifica un paziente, mai.
 - Claude non inserisce password, codici o chiavi al posto tuo.
-- La wiki condivisa è materiale di studio: prima di un uso clinico, verifica sulla fonte primaria.
+- Una pagina di wiki, tua o ricevuta da un collega, è materiale di studio: prima di un uso clinico, verifica sulla fonte primaria.
 
 ## Se qualcosa non va
 

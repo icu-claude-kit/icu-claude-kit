@@ -15,7 +15,6 @@ Read this file first to orient yourself in the vault. Folder names and field val
 | `Task/_tasks/*.md` | one note per project or task: the single source of its state |
 | `Task/<name>/` | working material of a task (drafts, data, documents) |
 | `wiki/` | personal knowledge base; schema in `wiki/SCHEMA.md` |
-| `wiki/condivisa/` | shared medical wiki delivered by kit updates: read-only, never edit |
 | `Protocolli/` | short bedside clinical sheets; index in `Protocolli/index.md` |
 | `Sistema/` | infrastructure notes about the vault itself |
 

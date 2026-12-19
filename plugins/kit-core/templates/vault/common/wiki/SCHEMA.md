@@ -14,7 +14,6 @@ Folders:
 | `procedures/` | step-by-step how-to pages |
 | `summaries/` | summaries of a single source |
 | `raw/articles/` | one structured sheet per article read in full text (frontmatter `source_url` with the DOI) |
-| `condivisa/` | shared wiki from the kit, read-only |
 
 Page frontmatter: `title`, `type` (concept, entity, procedure, summary), `tags`, `sources`, `confidence` (high, medium, low), `updated`.
 

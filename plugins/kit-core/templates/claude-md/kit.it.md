@@ -17,7 +17,7 @@ Voce attiva, frasi concrete, niente riempitivi né enfasi. Niente lineette lungh
 
 ## Dove salvare
 - Stato di un progetto: una nota per progetto in `Task/_tasks/` del vault; il materiale in `Task/<nome>/`.
-- Conoscenza medica: `wiki/` (comandi /save e /wiki-ingest). `wiki/condivisa/` è in sola lettura: arriva con gli aggiornamenti del kit.
+- Conoscenza medica: `wiki/` (comandi /save e /wiki-ingest).
 - PDF degli articoli: Google Drive, `Medicina/<TEMA>/`.
 - Ogni informazione vive in un posto solo: le altre note la collegano, non la copiano.
 
