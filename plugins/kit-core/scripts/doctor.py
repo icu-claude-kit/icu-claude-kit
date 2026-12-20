@@ -4,7 +4,7 @@
 Subcommands:
   status [--json]                 run every step check, print the report
   init --lang it|fr --vault PATH  write language and vault path to the state file
-  block [--check|--dry-run]       write/refresh the KIT block in ~/.claude/CLAUDE.md
+  block [--check|--dry-run|--remove]  write/refresh (or remove) the KIT block in ~/.claude/CLAUDE.md
   vault                           copy the vault skeleton (never overwrites)
   drive [--path DIR]              detect the Google Drive root, create kit folders
   mark STEP_ID                    record a step that Claude completed in-session
@@ -124,7 +124,24 @@ def merged_claude_md(lang):
     return p, old, new
 
 
+def cmd_unblock():
+    p = claude_dir() / "CLAUDE.md"
+    old = p.read_text() if p.exists() else ""
+    if START not in old or END not in old:
+        print("nessun blocco KIT / aucun bloc KIT")
+        return 0
+    pre, rest = old.split(START, 1)
+    post = rest.split(END, 1)[1]
+    new = pre.rstrip("\n") + "\n\n" + post.lstrip("\n") if pre.strip() else post.lstrip("\n")
+    shutil.copy2(p, p.with_name("CLAUDE.md.bak-kit"))
+    p.write_text(new)
+    print(f"blocco KIT tolto da / bloc KIT retiré de {p}")
+    return 0
+
+
 def cmd_block(a):
+    if a.remove:
+        return cmd_unblock()
     s = load_state()
     if not s.get("lang"):
         print("lingua non impostata / langue non définie: doctor.py init", file=sys.stderr)
@@ -231,7 +248,8 @@ def main():
     p = sub.add_parser("init"); p.add_argument("--lang", choices=["it", "fr"], required=True)
     p.add_argument("--vault", required=True); p.set_defaults(f=cmd_init)
     p = sub.add_parser("block"); g = p.add_mutually_exclusive_group()
-    g.add_argument("--check", action="store_true"); g.add_argument("--dry-run", action="store_true"); p.set_defaults(f=cmd_block)
+    g.add_argument("--check", action="store_true"); g.add_argument("--dry-run", action="store_true")
+    g.add_argument("--remove", action="store_true"); p.set_defaults(f=cmd_block)
     sub.add_parser("vault").set_defaults(f=cmd_vault)
     p = sub.add_parser("drive"); p.add_argument("--path"); p.set_defaults(f=cmd_drive)
     p = sub.add_parser("mark"); p.add_argument("step"); p.set_defaults(f=cmd_mark)

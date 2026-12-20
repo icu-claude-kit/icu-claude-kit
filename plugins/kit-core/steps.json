@@ -12,14 +12,23 @@
       "help_fr": "Demande la langue (it/fr) et où créer le coffre (par défaut ~/Obsidian Vault), puis lance la commande fix."
     },
     {
+      "id": "homebrew",
+      "kind": "manual",
+      "check": "command -v brew >/dev/null || [ -x /opt/homebrew/bin/brew ] || [ -x /usr/local/bin/brew ]",
+      "title_it": "Homebrew (installatore di programmi per Mac)",
+      "title_fr": "Homebrew (installateur de logiciels pour Mac)",
+      "help_it": "Apri l'app Terminale e incolla il comando di installazione di https://brew.sh: /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\". Ti chiede la password del Mac: la scrivi tu, e mentre la digiti non compare nulla. Alla fine l'installer stampa \"Next steps\" con due o tre comandi: eseguili nello stesso Terminale. Serve un account amministratore: su un Mac gestito dall'ospedale chiedi all'informatica.",
+      "help_fr": "Ouvre l'app Terminal et colle la commande d'installation de https://brew.sh : /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\". Elle demande le mot de passe du Mac : tu le tapes toi-même, rien ne s'affiche pendant la saisie. À la fin, l'installateur affiche « Next steps » avec deux ou trois commandes : exécute-les dans le même Terminal. Il faut un compte administrateur : sur un Mac géré par l'hôpital, demande au service informatique."
+    },
+    {
       "id": "strumenti",
       "kind": "auto",
-      "check": "command -v git >/dev/null && command -v python3 >/dev/null && command -v node >/dev/null && command -v claude >/dev/null",
-      "fix": "command -v brew >/dev/null || echo 'Homebrew mancante / absent: https://brew.sh'; brew install git node python; command -v claude >/dev/null || brew install --cask claude-code",
+      "check": "export PATH=\"$HOME/.local/bin:$PATH\"; for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x \"$b\" ] && eval \"$(\"$b\" shellenv)\"; done; command -v git >/dev/null && command -v python3 >/dev/null && command -v node >/dev/null && command -v claude >/dev/null",
+      "fix": "export PATH=\"$HOME/.local/bin:$PATH\"; for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x \"$b\" ] && eval \"$(\"$b\" shellenv)\"; done; brew install git node python; command -v claude >/dev/null || brew install --cask claude-code",
       "title_it": "Strumenti di base: git, Python 3, Node.js, comando claude",
       "title_fr": "Outils de base : git, Python 3, Node.js, commande claude",
-      "help_it": "Servono Homebrew (https://brew.sh, lo installa l'utente nel Terminale perché chiede la password del Mac), poi brew install git node python e, se manca il comando claude, brew install --cask claude-code.",
-      "help_fr": "Il faut Homebrew (https://brew.sh, l'utilisateur l'installe dans le Terminal car il demande le mot de passe du Mac), puis brew install git node python et, si la commande claude manque, brew install --cask claude-code."
+      "help_it": "Con Homebrew installato: brew install git node python e, se manca il comando claude, brew install --cask claude-code.",
+      "help_fr": "Avec Homebrew installé : brew install git node python et, si la commande claude manque, brew install --cask claude-code."
     },
     {
       "id": "plugin_terzi",

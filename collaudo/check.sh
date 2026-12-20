@@ -38,6 +38,12 @@ CLAUDE_CONFIG_DIR="$C2" $D block >/dev/null
 want "CLAUDE_CONFIG_DIR: blocco scritto nella config indicata" "grep -q KIT:START $C2/CLAUDE.md"
 want "CLAUDE_CONFIG_DIR: ~/.claude/CLAUDE.md non toccato" "test \$(grep -c KIT:START $HOME/.claude/CLAUDE.md) -eq 1"
 
+printf 'regola mia\n' > "$C2/CLAUDE.md"; CLAUDE_CONFIG_DIR="$C2" $D block >/dev/null
+CLAUDE_CONFIG_DIR="$C2" $D block --remove >/dev/null
+want "block --remove: blocco tolto" "! grep -q KIT: $C2/CLAUDE.md"
+want "block --remove: testo personale intatto" "test \"\$(cat $C2/CLAUDE.md)\" = 'regola mia'"
+want "block --remove: idempotente" "CLAUDE_CONFIG_DIR=$C2 $D block --remove"
+
 echo "3. vault"
 mkdir -p "$T/Vault/Task/_tasks"; echo "mio" > "$T/Vault/Dashboard.md"
 $D vault >/dev/null
@@ -66,12 +72,20 @@ if [ "${KIT_TEST_NETWORK:-0}" = 1 ]; then
   want "plugin terzi mancanti prima" "! step_ok plugin_terzi"
   eval "$($D status --json | python3 -c "import json,sys;print(next(s['fix'] for s in json.load(sys.stdin)['steps'] if s['id']=='plugin_terzi'))")" >/dev/null 2>&1
   want "plugin terzi installati dal fix" "step_ok plugin_terzi"
+  for p in medsci-literature medsci-data medsci-analysis medsci-writing medsci-review medsci-presentation medsci-submission; do claude plugin uninstall $p@medsci-skills >/dev/null 2>&1; done
+  claude plugin uninstall claude-obsidian@agricidaniel-claude-obsidian >/dev/null 2>&1; claude plugin uninstall knowledge_management@ai-modules >/dev/null 2>&1
+  for m in medsci-skills agricidaniel-claude-obsidian ai-modules; do claude plugin marketplace remove $m >/dev/null 2>&1; done
+  want "disinstallazione plugin terzi (comandi della skill)" "! step_ok plugin_terzi && ! claude plugin marketplace list 2>&1 | grep -q medsci-skills"
+  $D mark plugin_terzi
 else
   $D mark plugin_terzi
 fi
 for s in strumenti connettori prova; do $D mark $s; done
 want "status: check ok" "$D status | grep -q 'check ok'"
 want "session-start muto a installazione completa" "test -z \"\$($D session-start)\""
+
+want "passo homebrew prima di strumenti" "python3 -c \"import json;i=[s['id'] for s in json.load(open('$KIT/steps.json'))['steps']];assert i.index('homebrew')<i.index('strumenti')\""
+want "strumenti: fix carica brew shellenv prima di brew install" "python3 -c \"import json;f=next(s['fix'] for s in json.load(open('$KIT/steps.json'))['steps'] if s['id']=='strumenti');assert f.index('shellenv')<f.index('brew install')\""
 
 echo "6. gate di rilascio"
 want "repo pulito: release ok" "python3 $REPO/release/check_release.py $REPO"

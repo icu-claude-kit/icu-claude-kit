@@ -1,5 +1,9 @@
 # Novità
 
+## 0.4.0
+
+Nuovo passo Homebrew, prima degli strumenti di base: se manca, /kit spiega come installarlo nel Terminale (la password del Mac la scrive l'utente). Il controllo degli strumenti trova brew e claude anche subito dopo l'installazione. /kit sa disinstallare il kit: attività pianificate, blocco di regole, stato, plugin; vault e Drive restano. Sezione "Disinstallare il kit" nella guida.
+
 ## 0.3.1
 
 /kit chiama il controllo dello stato un comando alla volta, quindi meno richieste di permesso. Il kit rispetta `CLAUDE_CONFIG_DIR` se è impostato. Nuova prova in una sessione Claude vera e isolata (`collaudo/sessione-vera.sh`).

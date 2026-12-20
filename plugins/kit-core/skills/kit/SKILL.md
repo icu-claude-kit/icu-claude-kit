@@ -1,6 +1,6 @@
 ---
 name: kit
-description: Install, check, update and explain the ICU Claude kit (Claude Code + Obsidian vault + Google Drive + wiki + scheduled tasks). Use when the user types /kit, asks to install or set up the kit, asks where the installation stands, asks to update the kit, or asks how the system works or where to save things. Trigger phrases: installa il kit, stato del kit, aggiorna il kit, come funziona, dove salvo; installe le kit, état du kit, mets à jour le kit, comment ça marche, où enregistrer.
+description: Install, check, update, uninstall and explain the ICU Claude kit (Claude Code + Obsidian vault + Google Drive + wiki + scheduled tasks). Use when the user types /kit, asks to install or set up the kit, asks where the installation stands, asks to update the kit, or asks how the system works or where to save things. Trigger phrases: installa il kit, stato del kit, aggiorna il kit, disinstalla il kit, come funziona, dove salvo; installe le kit, état du kit, mets à jour le kit, désinstalle le kit, comment ça marche, où enregistrer.
 ---
 
 # /kit
@@ -24,6 +24,7 @@ Pick from the user's words; default is **install/continue**.
 
 Step specifics:
 - `lingua`: ask language and vault path (default `~/Obsidian Vault`), then `DOCTOR init --lang .. --vault ..`.
+- `homebrew`: the official installer asks for the Mac password, so the user runs it in the Terminal app, never you. Remind them to run the "Next steps" lines the installer prints, otherwise `brew` is missing from the PATH. Without an admin account they need their IT department: stop there and say so.
 - `regole`: run `DOCTOR block --dry-run`, show the diff, ask, then `DOCTOR block`. The block between the KIT markers is managed; everything outside it belongs to the user and is never touched.
 - `drive`: if `DOCTOR drive` returns several roots, ask which account and pass `--path`.
 - `connettori`: the user enables connectors in Claude settings. Verify by checking that PubMed tools are available to you (ToolSearch "pubmed"). Missing ones are not blocking: say which skills will not work without them.
@@ -40,6 +41,14 @@ Run `DOCTOR status` and summarise: done, missing, next step.
 2. `DOCTOR block --check`; if it exits 1, show `DOCTOR block --dry-run` and ask before `DOCTOR block`.
 3. Show the new entries of `docs/<lang>/changelog.md` from the plugin's marketplace checkout.
 4. Re-run status.
+
+### Uninstall
+Show the list below and ask once before acting. The vault, the Drive folders and everything outside the KIT markers belong to the user: never delete them.
+1. Scheduled tasks: list them with the scheduled-tasks tool and delete the kit ones (taskId `kit-aggiornamento`, `manutenzione-vault`, `report-letteratura`). Without the tool (terminal session), tell the user to delete them from the app sidebar.
+2. `DOCTOR block --remove` (a backup goes to `CLAUDE.md.bak-kit`).
+3. Delete the `kit/` folder in the Claude config dir (`~/.claude/kit/`, or `$CLAUDE_CONFIG_DIR/kit/`): it holds only the kit state.
+4. Ask whether to keep the third-party plugins, which work on their own. To remove them: `claude plugin uninstall <p>@medsci-skills` for medsci-literature, medsci-data, medsci-analysis, medsci-writing, medsci-review, medsci-presentation, medsci-submission; `claude plugin uninstall claude-obsidian@agricidaniel-claude-obsidian`; `claude plugin uninstall knowledge_management@ai-modules`; then `claude plugin marketplace remove` for `medsci-skills`, `agricidaniel-claude-obsidian`, `ai-modules`.
+5. Last, because it removes this skill: `claude plugin uninstall kit-core@icu-claude-kit` and `claude plugin marketplace remove icu-claude-kit`. Tell the user to restart the session.
 
 ### Help / how it works
 Answer from `docs/<lang>/` in the kit repository (quickstart, guide). Short answers, with the exact folder or command. The saving rules are in the KIT block of `~/.claude/CLAUDE.md`.

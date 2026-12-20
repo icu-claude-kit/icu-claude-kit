@@ -43,6 +43,26 @@ I plugin si aggiornano da soli se l'aggiornamento automatico dei marketplace è 
 - Claude non inserisce password, codici o chiavi al posto tuo.
 - Una pagina di wiki, tua o ricevuta da un collega, è materiale di studio: prima di un uso clinico, verifica sulla fonte primaria.
 
+## Disinstallare il kit
+
+Scrivi /kit e chiedi di disinstallare. Claude ti mostra cosa toglie e aspetta il tuo sì:
+
+- le tre attività pianificate del kit;
+- il blocco di regole del kit nel tuo CLAUDE.md, con una copia di sicurezza in `CLAUDE.md.bak-kit`;
+- lo stato dell'installazione (`~/.claude/kit/`);
+- i plugin di ricerca e wiki, solo se lo chiedi: funzionano anche senza il kit;
+- per ultimo il plugin del kit.
+
+Restano il vault con tutte le tue note, le cartelle su Google Drive e tutto quello che hai scritto nel CLAUDE.md fuori dal blocco del kit.
+
+Senza Claude, a mano: cancella le tre attività dalla barra laterale dell'app; nel file `~/.claude/CLAUDE.md` cancella le righe da `<!-- KIT:START` a `<!-- KIT:END -->`; poi nel Terminale:
+
+```bash
+rm -rf ~/.claude/kit
+claude plugin uninstall kit-core@icu-claude-kit
+claude plugin marketplace remove icu-claude-kit
+```
+
 ## Se qualcosa non va
 
 Scrivi /kit e descrivi il problema. Claude rilancia il controllo dello stato e ti dice quale passo non è a posto.

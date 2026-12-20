@@ -43,6 +43,26 @@ Les plugins se mettent à jour seuls si la mise à jour automatique des marketpl
 - Claude ne saisit pas de mot de passe, de code ou de clé à ta place.
 - Une page de wiki, la tienne ou reçue d'un collègue, est du matériel d'étude : avant un usage clinique, vérifie sur la source primaire.
 
+## Désinstaller le kit
+
+Tape /kit et demande la désinstallation. Claude te montre ce qu'il retire et attend ton accord :
+
+- les trois tâches planifiées du kit ;
+- le bloc de règles du kit dans ton CLAUDE.md, avec une copie de sécurité dans `CLAUDE.md.bak-kit` ;
+- l'état de l'installation (`~/.claude/kit/`) ;
+- les plugins de recherche et de wiki, seulement si tu le demandes : ils fonctionnent aussi sans le kit ;
+- en dernier, le plugin du kit.
+
+Restent le coffre avec toutes tes notes, les dossiers sur Google Drive et tout ce que tu as écrit dans le CLAUDE.md hors du bloc du kit.
+
+Sans Claude, à la main : supprime les trois tâches dans la barre latérale de l'app ; dans le fichier `~/.claude/CLAUDE.md`, supprime les lignes de `<!-- KIT:START` à `<!-- KIT:END -->` ; puis dans le Terminal :
+
+```bash
+rm -rf ~/.claude/kit
+claude plugin uninstall kit-core@icu-claude-kit
+claude plugin marketplace remove icu-claude-kit
+```
+
 ## En cas de problème
 
 Tape /kit et décris le problème. Claude relance le contrôle de l'état et te dit quelle étape n'est pas en ordre.
