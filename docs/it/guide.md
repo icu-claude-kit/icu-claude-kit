@@ -7,6 +7,7 @@ Quattro pezzi lavorano insieme. Claude (scheda Code dell'app) esegue i compiti. 
 ## Cosa installa il kit
 
 - `kit-core`: il comando /kit, le regole condivise nel tuo CLAUDE.md, lo scheletro del vault, le attività pianificate.
+- `kit-ricerca`: scrivi-paper (un manoscritto completo, dall'analisi dei dati al file Word pronto per la sottomissione), journal-club, schemi concettuali per Obsidian (Excalidraw), pulizia dei metadati e delle filigrane prima di inviare un file.
 - `medsci-skills` (progetto open source di Aperivue, licenza MIT): ricerca bibliografica, gestione delle referenze, statistica, figure, scrittura e revisione dei manoscritti, verifica delle linee guida di reporting, presentazioni, sottomissione.
 - `claude-obsidian` (AgriciDaniel, MIT) e `ai-modules` (Andreas F. Hoffmann, MIT): salvataggio e manutenzione della wiki nel vault.
 
@@ -59,6 +60,7 @@ Senza Claude, a mano: cancella le tre attività dalla barra laterale dell'app; n
 
 ```bash
 rm -rf ~/.claude/kit
+claude plugin uninstall kit-ricerca@icu-claude-kit
 claude plugin uninstall kit-core@icu-claude-kit
 claude plugin marketplace remove icu-claude-kit
 ```

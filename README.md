@@ -19,6 +19,11 @@ Materiale di studio, non linee guida. / Matériel d'étude, pas des recommandati
 - `release/check_release.py`: release gate (must print `release ok`)
 - `collaudo/check.sh`: install test in a fake HOME (must print `check ok`)
 
+## Plugins in this marketplace
+
+- `kit-core`: guided onboarding (/kit), health check, shared rules, vault template, scheduled tasks
+- `kit-ricerca`: research skills (scrivi-paper, journal-club, excalidraw-schema, strip-watermarks)
+
 ## Third-party plugins
 
 The onboarding installs these MIT-licensed projects from their own marketplaces, unmodified:

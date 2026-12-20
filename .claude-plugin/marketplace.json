@@ -11,6 +11,12 @@
       "description": "Guided onboarding, health check, shared rules, vault template and scheduled tasks",
       "source": "./plugins/kit-core",
       "category": "productivity"
+    },
+    {
+      "name": "kit-ricerca",
+      "description": "Research skills: full manuscript pipeline, journal club, concept schemas, watermark stripping",
+      "source": "./plugins/kit-ricerca",
+      "category": "productivity"
     }
   ]
 }

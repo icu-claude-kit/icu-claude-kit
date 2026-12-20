@@ -41,6 +41,16 @@
       "help_fr": "Trois projets open source (licence MIT) maintenus par leurs auteurs : medsci-skills pour la littérature, la statistique, l'écriture, la relecture et les figures ; claude-obsidian et ai-modules pour le wiki dans le coffre. Ils se mettent à jour seuls si tu actives la mise à jour automatique de leurs marketplaces."
     },
     {
+      "id": "ricerca",
+      "kind": "auto",
+      "check": "claude plugin list 2>/dev/null | grep -q 'kit-ricerca@icu-claude-kit'",
+      "fix": "claude plugin install kit-ricerca@icu-claude-kit",
+      "title_it": "Skill di ricerca del kit (kit-ricerca)",
+      "title_fr": "Skills de recherche du kit (kit-ricerca)",
+      "help_it": "Quattro skill del kit: scrivi-paper (un manoscritto completo, dall'analisi al file Word), journal-club, schemi concettuali per Obsidian, pulizia dei metadati prima di inviare un file.",
+      "help_fr": "Quatre skills du kit : scrivi-paper (un manuscrit complet, de l'analyse au fichier Word), journal-club, schémas conceptuels pour Obsidian, nettoyage des métadonnées avant d'envoyer un fichier."
+    },
+    {
       "id": "regole",
       "kind": "auto",
       "check": "python3 \"{kit}/scripts/doctor.py\" block --check",

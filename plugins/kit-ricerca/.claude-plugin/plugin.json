@@ -1,0 +1,9 @@
+{
+  "name": "kit-ricerca",
+  "version": "0.1.0",
+  "description": "Research skills from the ICU Claude kit: full manuscript pipeline (scrivi-paper), journal club, concept schemas for Obsidian Excalidraw, watermark and metadata stripping.",
+  "author": {
+    "name": "icu-claude-kit maintainers"
+  },
+  "keywords": ["manuscript", "journal-club", "icu", "research"]
+}

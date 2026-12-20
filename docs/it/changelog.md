@@ -1,5 +1,9 @@
 # Novità
 
+## 0.5.0
+
+Nuovo plugin `kit-ricerca` con quattro skill: scrivi-paper (manoscritto completo, dall'analisi al file Word), journal-club, schemi concettuali per Obsidian, pulizia dei metadati. Un nuovo passo di /kit lo installa; la disinstallazione lo toglie.
+
 ## 0.4.0
 
 Nuovo passo Homebrew, prima degli strumenti di base: se manca, /kit spiega come installarlo nel Terminale (la password del Mac la scrive l'utente). Il controllo degli strumenti trova brew e claude anche subito dopo l'installazione. /kit sa disinstallare il kit: attività pianificate, blocco di regole, stato, plugin; vault e Drive restano. Sezione "Disinstallare il kit" nella guida.

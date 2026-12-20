@@ -77,15 +77,29 @@ if [ "${KIT_TEST_NETWORK:-0}" = 1 ]; then
   for m in medsci-skills agricidaniel-claude-obsidian ai-modules; do claude plugin marketplace remove $m >/dev/null 2>&1; done
   want "disinstallazione plugin terzi (comandi della skill)" "! step_ok plugin_terzi && ! claude plugin marketplace list 2>&1 | grep -q medsci-skills"
   $D mark plugin_terzi
+  claude plugin marketplace add "$REPO" >/dev/null 2>&1
+  want "kit-ricerca mancante prima" "! step_ok ricerca"
+  eval "$($D status --json | python3 -c "import json,sys;print(next(s['fix'] for s in json.load(sys.stdin)['steps'] if s['id']=='ricerca'))")" >/dev/null 2>&1
+  want "kit-ricerca installato dal marketplace locale" "step_ok ricerca"
+  claude plugin uninstall kit-ricerca@icu-claude-kit >/dev/null 2>&1; claude plugin marketplace remove icu-claude-kit >/dev/null 2>&1
+  want "kit-ricerca disinstallato" "! step_ok ricerca"
 else
   $D mark plugin_terzi
 fi
-for s in strumenti connettori prova; do $D mark $s; done
+for s in strumenti ricerca connettori prova; do $D mark $s; done
 want "status: check ok" "$D status | grep -q 'check ok'"
 want "session-start muto a installazione completa" "test -z \"\$($D session-start)\""
 
 want "passo homebrew prima di strumenti" "python3 -c \"import json;i=[s['id'] for s in json.load(open('$KIT/steps.json'))['steps']];assert i.index('homebrew')<i.index('strumenti')\""
 want "strumenti: fix carica brew shellenv prima di brew install" "python3 -c \"import json;f=next(s['fix'] for s in json.load(open('$KIT/steps.json'))['steps'] if s['id']=='strumenti');assert f.index('shellenv')<f.index('brew install')\""
+
+echo "5b. kit-ricerca"
+SP="$REPO/plugins/kit-ricerca/skills/scrivi-paper/scripts"
+printf '# T\n\nThis pivotal result \342\200\224 shows it.\n' > "$T/ai.md"; printf '# T\n\nMortality was 30 percent in both groups.\n' > "$T/ok.md"
+want "gate anti-AI del plugin: blocca testo con em dash e vocabolario AI" "! python3 $SP/check_ai_patterns.py --manuscript $T/ai.md --strict"
+want "gate anti-AI del plugin: trova i suoi probe e passa testo pulito" "python3 $SP/check_ai_patterns.py --manuscript $T/ok.md --strict"
+if /usr/bin/python3 -c "import docx" 2>/dev/null; then want "qc_numbers: test k/n" "/usr/bin/python3 $SP/test_qc_numbers_kn.py | grep -q 'check ok'"; fi
+find "$REPO/plugins" -name __pycache__ -prune -exec rm -rf {} +
 
 echo "6. gate di rilascio"
 want "repo pulito: release ok" "python3 $REPO/release/check_release.py $REPO"

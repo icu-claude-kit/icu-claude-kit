@@ -1,5 +1,9 @@
 # Nouveautés
 
+## 0.5.0
+
+Nouveau plugin `kit-ricerca` avec quatre skills : scrivi-paper (manuscrit complet, de l'analyse au fichier Word), journal-club, schémas conceptuels pour Obsidian, nettoyage des métadonnées. Une nouvelle étape de /kit l'installe ; la désinstallation le retire.
+
 ## 0.4.0
 
 Nouvelle étape Homebrew, avant les outils de base : s'il manque, /kit explique comment l'installer dans le Terminal (l'utilisateur tape lui-même le mot de passe du Mac). Le contrôle des outils trouve brew et claude même juste après l'installation. /kit sait désinstaller le kit : tâches planifiées, bloc de règles, état, plugins ; le coffre et Drive restent. Section « Désinstaller le kit » dans le guide.

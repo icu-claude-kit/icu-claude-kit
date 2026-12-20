@@ -48,7 +48,7 @@ Show the list below and ask once before acting. The vault, the Drive folders and
 2. `DOCTOR block --remove` (a backup goes to `CLAUDE.md.bak-kit`).
 3. Delete the `kit/` folder in the Claude config dir (`~/.claude/kit/`, or `$CLAUDE_CONFIG_DIR/kit/`): it holds only the kit state.
 4. Ask whether to keep the third-party plugins, which work on their own. To remove them: `claude plugin uninstall <p>@medsci-skills` for medsci-literature, medsci-data, medsci-analysis, medsci-writing, medsci-review, medsci-presentation, medsci-submission; `claude plugin uninstall claude-obsidian@agricidaniel-claude-obsidian`; `claude plugin uninstall knowledge_management@ai-modules`; then `claude plugin marketplace remove` for `medsci-skills`, `agricidaniel-claude-obsidian`, `ai-modules`.
-5. Last, because it removes this skill: `claude plugin uninstall kit-core@icu-claude-kit` and `claude plugin marketplace remove icu-claude-kit`. Tell the user to restart the session.
+5. Last, because it removes this skill: `claude plugin uninstall kit-ricerca@icu-claude-kit`, `claude plugin uninstall kit-core@icu-claude-kit` and `claude plugin marketplace remove icu-claude-kit`. Tell the user to restart the session.
 
 ### Help / how it works
 Answer from `docs/<lang>/` in the kit repository (quickstart, guide). Short answers, with the exact folder or command. The saving rules are in the KIT block of `~/.claude/CLAUDE.md`.
