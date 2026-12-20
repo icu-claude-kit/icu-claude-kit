@@ -1,5 +1,9 @@
 # Nouveautés
 
+## 0.3.1
+
+/kit lance le contrôle de l'état une commande à la fois, donc moins de demandes d'autorisation. Le kit respecte `CLAUDE_CONFIG_DIR` s'il est défini. Nouveau test dans une vraie session Claude isolée (`collaudo/sessione-vera.sh`).
+
 ## 0.3.0
 
 Le kit ne distribue pas de wiki partagé : le dossier `wiki/condivisa/` est retiré du squelette du coffre, des règles, du guide et de la maintenance hebdomadaire. Les règles du CLAUDE.md changent : /kit propose la mise à jour.

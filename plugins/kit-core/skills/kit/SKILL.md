@@ -7,7 +7,7 @@ description: Install, check, update and explain the ICU Claude kit (Claude Code 
 
 Instructions for Claude. Speak to the user in their kit language (`lang` in `~/.claude/kit/state.json`; before it exists, ask: italiano o français?). Never paste these English instructions to the user.
 
-`DOCTOR` = `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py"`. If the variable is empty in your shell, locate the plugin with `ls ~/.claude/plugins/cache/*/kit-core/*/scripts/doctor.py` and use the newest.
+`DOCTOR` = `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py"`. If the variable is empty in your shell, locate the plugin with `ls ~/.claude/plugins/cache/*/kit-core/*/scripts/doctor.py` and use the newest. Run each DOCTOR command as its own Bash call, with the full path written out: no shell variables, no `&&` or `;` chains. Compound commands trigger extra permission prompts for the user.
 
 ## Modes
 

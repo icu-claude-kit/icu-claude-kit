@@ -10,8 +10,8 @@ Subcommands:
   mark STEP_ID                    record a step that Claude completed in-session
   session-start                   SessionStart hook: remind if onboarding is incomplete
 
-Stdlib only. State lives in ~/.claude/kit/state.json (HOME is read at run time,
-so the test harness can point it at a fake home).
+Stdlib only. State lives in <claude dir>/kit/state.json, where <claude dir> is CLAUDE_CONFIG_DIR
+or ~/.claude (both read at run time, so tests can point them at a fake home).
 """
 import argparse
 import difflib
@@ -33,8 +33,13 @@ def home():
     return Path(os.environ["HOME"])
 
 
+def claude_dir():
+    """Claude Code user config dir: KIT_CLAUDE_DIR (tests only), CLAUDE_CONFIG_DIR, else ~/.claude."""
+    return Path(os.environ.get("KIT_CLAUDE_DIR") or os.environ.get("CLAUDE_CONFIG_DIR") or home() / ".claude")
+
+
 def state_path():
-    return home() / ".claude" / "kit" / "state.json"
+    return claude_dir() / "kit" / "state.json"
 
 
 def load_state():
@@ -58,7 +63,7 @@ def steps():
 
 def fill(cmd, s):
     return cmd.format(
-        home=home(), kit=KIT, vault=s.get("vault", ""), drive=s.get("drive", ""),
+        home=home(), claude_dir=claude_dir(), kit=KIT, vault=s.get("vault", ""), drive=s.get("drive", ""),
         lang=s.get("lang", ""), apps=os.environ.get("KIT_APPS_DIR", "/Applications"),
     )
 
@@ -107,7 +112,7 @@ def render_block(lang):
 
 
 def merged_claude_md(lang):
-    p = home() / ".claude" / "CLAUDE.md"
+    p = claude_dir() / "CLAUDE.md"
     old = p.read_text() if p.exists() else ""
     block = render_block(lang)
     if START in old and END in old:

@@ -1,6 +1,6 @@
 {
   "name": "kit-core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Guided onboarding (/kit), health check, shared CLAUDE.md rules, Obsidian vault template and scheduled tasks. Italian and French.",
   "author": {
     "name": "icu-claude-kit maintainers"

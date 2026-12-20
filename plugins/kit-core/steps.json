@@ -1,5 +1,5 @@
 {
-  "_doc": "Ordered onboarding steps. kind: auto = doctor.py can fix it (ask the user first); manual = the user acts, Claude guides and re-checks; claude = Claude does it in-session, then runs `doctor.py mark <id>`. check: shell command, exit 0 = done. Placeholders: {home} {kit} {vault} {drive} {lang} {apps}.",
+  "_doc": "Ordered onboarding steps. kind: auto = doctor.py can fix it (ask the user first); manual = the user acts, Claude guides and re-checks; claude = Claude does it in-session, then runs `doctor.py mark <id>`. check: shell command, exit 0 = done. Placeholders: {home} {claude_dir} {kit} {vault} {drive} {lang} {apps}.",
   "steps": [
     {
       "id": "lingua",
@@ -91,7 +91,7 @@
     {
       "id": "attivita",
       "kind": "claude",
-      "check": "test -d \"{home}/.claude/scheduled-tasks/kit-aggiornamento\"",
+      "check": "test -d \"{claude_dir}/scheduled-tasks/kit-aggiornamento\"",
       "title_it": "Attività pianificate del kit",
       "title_fr": "Tâches planifiées du kit",
       "help_it": "Claude crea i task dai modelli in templates/scheduled con lo strumento dei task pianificati, dopo conferma.",

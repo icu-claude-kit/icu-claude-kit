@@ -1,5 +1,9 @@
 # Novità
 
+## 0.3.1
+
+/kit chiama il controllo dello stato un comando alla volta, quindi meno richieste di permesso. Il kit rispetta `CLAUDE_CONFIG_DIR` se è impostato. Nuova prova in una sessione Claude vera e isolata (`collaudo/sessione-vera.sh`).
+
 ## 0.3.0
 
 Il kit non distribuisce una wiki condivisa: tolta la cartella `wiki/condivisa/` dallo scheletro del vault, dalle regole, dalla guida e dalla manutenzione settimanale. Le regole nel CLAUDE.md cambiano: /kit propone l'aggiornamento.

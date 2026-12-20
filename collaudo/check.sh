@@ -33,6 +33,11 @@ $D block >/dev/null
 want "idempotente: un solo blocco" "test \$(grep -c 'KIT:START' $HOME/.claude/CLAUDE.md) -eq 1"
 want "block --check ora ok" "$D block --check"
 
+C2="$T/altro-config"; mkdir -p "$C2/kit"; cp "$HOME/.claude/kit/state.json" "$C2/kit/"
+CLAUDE_CONFIG_DIR="$C2" $D block >/dev/null
+want "CLAUDE_CONFIG_DIR: blocco scritto nella config indicata" "grep -q KIT:START $C2/CLAUDE.md"
+want "CLAUDE_CONFIG_DIR: ~/.claude/CLAUDE.md non toccato" "test \$(grep -c KIT:START $HOME/.claude/CLAUDE.md) -eq 1"
+
 echo "3. vault"
 mkdir -p "$T/Vault/Task/_tasks"; echo "mio" > "$T/Vault/Dashboard.md"
 $D vault >/dev/null
